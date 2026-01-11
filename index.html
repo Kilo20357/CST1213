@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>给戴然的一封未来信</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #2b1055, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* 爱心粒子 */
+.heart {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  transform: rotate(45deg);
+  animation: float 10s linear infinite;
+  opacity: 0.7;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: pink;
+  border-radius: 50%;
+  position: absolute;
+}
+.heart::before { top: -5px; left: 0; }
+.heart::after { left: -5px; top: 0; }
+
+@keyframes float {
+  from { transform: translateY(100vh) rotate(45deg); }
+  to   { transform: translateY(-10vh) rotate(45deg); }
+}
+
+/* 卡片 */
+.card {
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(12px);
+  padding: 32px;
+  width: 380px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 0 40px rgba(255,105,180,0.4);
+}
+
+h2 {
+  margin-top: 0;
+  font-weight: normal;
+}
+
+#countdown {
+  margin: 16px 0;
+  font-size: 14px;
+  opacity: 0.9;
+}
+
+button {
+  padding: 10px 26px;
+  border-radius: 30px;
+  border: none;
+  background: #ff7eb3;
+  color: white;
+  font-size: 15px;
+  cursor: not-allowed;
+  opacity: 0.5;
+  transition: all 0.5s;
+}
+
+button.enabled {
+  cursor: pointer;
+  opacity: 1;
+  box-shadow: 0 0 15px #ff7eb3;
+}
+
+#letter {
+  display: none;
+  margin-top: 24px;
+  text-align: left;
+  line-height: 1.8;
+  animation: fadeInUp 1.5s ease;
+  font-size: 14px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h2>💌 给戴然的一封未来信</h2>
+  <div id="countdown">正在等待时间抵达…</div>
+  <button id="openBtn">打开信件</button>
+
+  <div id="letter">
+    <p>戴然：</p>
+
+    <p>
+      当你读到这封信的时候，  
+      时间已经走到了 3 月 20 日的零点。我们在一起刚好100天
+    </p>
+
+    <p>
+      写下这些话的时候，  
+      我还不知道那一刻的我们在做什么，  
+      但我知道——  
+      我很认真地期待着和你一起走到未来。
+    </p>
+
+    <p>
+      谢谢你出现在我的生活里，  
+      也谢谢你愿意陪我慢慢走。
+    </p>
+
+    <p>
+      如果未来有开心、有争吵、也有疲惫，  
+      我都希望你记得：  
+      有一个人，一直站在你这边。
+    </p>
+
+    <p style="text-align:right;">—— 永远偏向你的人</p>
+  </div>
+</div>
+
+<script>
+/* 解锁时间：3 月 20 日 00:00 */
+const unlockTime = new Date(new Date().getFullYear(), 2, 20, 0, 0, 0);
+const countdown = document.getElementById("countdown");
+const btn = document.getElementById("openBtn");
+const letter = document.getElementById("letter");
+
+function updateTime() {
+  const now = new Date();
+  const diff = unlockTime - now;
+
+  if (diff <= 0) {
+    countdown.innerText = "🌸 现在，可以打开了";
+    btn.classList.add("enabled");
+    btn.onclick = () => letter.style.display = "block";
+  } else {
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    countdown.innerText = `⏳ 距离解锁还有 ${d} 天 ${h} 小时 ${m} 分`;
+  }
+}
+setInterval(updateTime, 1000);
+updateTime();
+
+/* 生成爱心 */
+for (let i = 0; i < 30; i++) {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = 6 + Math.random() * 6 + "s";
+  heart.style.opacity = Math.random();
+  document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
